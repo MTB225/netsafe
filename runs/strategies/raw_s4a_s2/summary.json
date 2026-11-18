@@ -1,0 +1,15 @@
+{
+  "macro_f1_all": 0.8607517128647388,
+  "macro_f1_ex_tiny": 0.8607517128647388,
+  "weighted_f1": 0.9974354937028966,
+  "accuracy": 0.9976975443795829,
+  "macro_f1_ex_tiny_lo": 0.853279007708823,
+  "macro_f1_ex_tiny_hi": 0.8701507632757808,
+  "detection_rate": 0.9952246751213403,
+  "false_alarm_rate": 0.0010585670123527601,
+  "monday_false_alarm_rate": 0.000649183347635654,
+  "n_test": 300983,
+  "ap_Bot": 0.651125300498825,
+  "ap_Web Attack - Brute Force": 0.7616690566789666,
+  "ap_Web Attack - XSS": 0.35436004521740266
+}
