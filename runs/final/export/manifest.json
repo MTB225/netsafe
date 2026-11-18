@@ -1,0 +1,7 @@
+{
+  "deploy_config.json": "eb35d05b75333191bf206f16d17e0da13db461882725858cf8e19190ceabef98",
+  "mlp.onnx": "3448fb8813b12489a75873617811ca05b9aaac844570ec9914fee170bf6ce75a",
+  "mlp_state_dict.pt": "01e686a4302f7855b681b12f0e78c0bdf3dca1239deddef249d3f963a84a2f8e",
+  "pipeline.joblib": "6a05d01461afd2dc2a02222423b954b0191f3c533c8d1dac296406c16c09efc6",
+  "preprocessing_spec.json": "a50286a5da0ebf4bd02a2255a0f32a59953280ae60cc6cfa23bf748cece2802c"
+}

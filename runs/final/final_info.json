@@ -1,0 +1,12 @@
+{
+  "strategy": "s0",
+  "epochs": 50,
+  "seed": 0,
+  "temperature": 1.0097179412841797,
+  "reject_threshold": 0.9990266561508179,
+  "ece_before": 0.0001549672483274877,
+  "ece_after": 0.0002016755467988579,
+  "val_macro_f1_ex_tiny": 0.8543101623711794,
+  "monday_false_alarm_rate": 0.0003834239146973081,
+  "monday_rejected": 0.031641602103354045
+}
