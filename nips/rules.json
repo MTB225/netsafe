@@ -1,0 +1,74 @@
+{
+  "block_seconds": 300,
+  "allowlist": [],
+  "static_blocklist": [],
+  "protected_ports": [
+    21,
+    22,
+    23,
+    3389
+  ],
+  "portscan": {
+    "distinct_ports": 15,
+    "window": 10
+  },
+  "conn_flood": {
+    "count": 100,
+    "window": 5
+  },
+  "bruteforce": {
+    "count": 8,
+    "window": 30
+  },
+  "packet_flood": {
+    "count": 2000,
+    "window": 2
+  },
+  "tcp_idle_timeout": 120,
+  "udp_idle_timeout": 180,
+  "max_connections": 200000,
+  "signatures": [
+    {
+      "name": "sqli_union",
+      "pattern": "union\\s+(all\\s+)?select",
+      "action": "block"
+    },
+    {
+      "name": "sqli_tautology",
+      "pattern": "['\\\"]\\s*or\\s+['\\\"]?(\\w+)['\\\"]?\\s*=\\s*['\\\"]?\\1\\b",
+      "action": "block"
+    },
+    {
+      "name": "sqli_sleep",
+      "pattern": "(sleep|benchmark|pg_sleep)\\s*\\(\\s*\\d+",
+      "action": "block"
+    },
+    {
+      "name": "xss_script_tag",
+      "pattern": "<\\s*script",
+      "action": "block"
+    },
+    {
+      "name": "xss_event_handler",
+      "pattern": "\\bon(error|load|mouseover)\\s*=",
+      "action": "block"
+    },
+    {
+      "name": "path_traversal",
+      "pattern": "(\\.\\./){2,}|/etc/passwd|cmd\\.exe",
+      "action": "block"
+    },
+    {
+      "name": "shellshock",
+      "pattern": "\\(\\)\\s*\\{\\s*:;\\s*\\}",
+      "action": "block"
+    }
+  ],
+  "ml": {
+    "enabled": true,
+    "block_conf": 0.9,
+    "alert_conf": 0.6,
+    "expire": 15,
+    "close_grace": 2
+  }
+}
