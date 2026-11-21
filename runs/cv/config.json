@@ -1,0 +1,76 @@
+{
+  "config": {
+    "processed_root": "output\\processed",
+    "interim_dir": "output\\interim",
+    "out_dir": "runs",
+    "port_mode": "raw",
+    "val_frac": 0.12,
+    "hidden": [
+      256,
+      128,
+      64
+    ],
+    "dropout": 0.2,
+    "batchnorm": false,
+    "batch_size": 2048,
+    "max_epochs": 60,
+    "patience": 10,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "sched_factor": 0.5,
+    "sched_patience": 4,
+    "seeds": [
+      0
+    ],
+    "device": "auto",
+    "strategy": "s1",
+    "weight_ceiling": 50.0,
+    "cap_per_epoch": 30000,
+    "cap_classes": [
+      "Benign",
+      "DoS Hulk",
+      "DDoS",
+      "PortScan"
+    ],
+    "sampler_power": 0.5,
+    "epoch_samples": 200000,
+    "focal_gamma": 2.0,
+    "label_smoothing": 0.1,
+    "oversample_target": 500,
+    "oversample_noise": 0.05,
+    "n_boot": 50,
+    "reject_keep": 0.95
+  },
+  "extra": {
+    "stage": "cv",
+    "strategy": "s1",
+    "strategies": [
+      "s0"
+    ],
+    "port_modes": [
+      "raw"
+    ],
+    "seeds": [
+      0
+    ],
+    "trees": [],
+    "repeats": 1,
+    "folds": 5,
+    "exclude_tiny": false,
+    "classes": [
+      "Infiltration",
+      "Web Attack - XSS",
+      "Bot"
+    ],
+    "source": "cv",
+    "epochs": 30,
+    "batchnorm": false,
+    "max_epochs": 60,
+    "batch_size": 2048,
+    "n_boot": 50,
+    "processed": "output/processed",
+    "interim": "output/interim",
+    "out": "runs",
+    "device": "auto"
+  }
+}
