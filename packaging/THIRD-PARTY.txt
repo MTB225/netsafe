@@ -1,0 +1,16 @@
+NetSafe includes these third-party components, each under its own licence:
+
+Python (PSF licence)                 https://www.python.org
+Qt 6 and PySide6 (LGPL-3.0)          https://www.qt.io, https://code.qt.io/cgit/pyside/pyside-setup.git
+ONNX Runtime (MIT)                   https://github.com/microsoft/onnxruntime
+NumPy (BSD-3-Clause)                 https://numpy.org
+FastAPI, Pydantic (MIT)              https://fastapi.tiangolo.com, https://docs.pydantic.dev
+Uvicorn, Starlette (BSD-3-Clause)    https://www.uvicorn.org, https://www.starlette.io
+Scapy (GPL-2.0)                      https://scapy.net
+cicflowmeter (MIT)                   https://pypi.org/project/cicflowmeter
+PyDivert, WinDivert (LGPL-3.0)       https://github.com/ffalcinelli/pydivert, https://reqrypt.org/windivert.html
+Requests (Apache-2.0)                https://requests.readthedocs.io
+Orbitron, Share Tech Mono fonts (SIL Open Font License, see _internal/fonts)
+
+The Qt, WinDivert and other libraries are separate files in the _internal folder and can be replaced.
+Npcap is not included. It is a separate download from https://npcap.com under its own licence.

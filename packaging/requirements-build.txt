@@ -1,0 +1,14 @@
+# Packages for the desktop build (goes into packaging/.venv, not your normal Python).
+pyinstaller
+numpy==2.5.1
+onnxruntime==1.32.0
+PySide6-Essentials==6.12.1
+fastapi==0.168.3
+uvicorn==0.58.0
+scapy==2.8.0
+pydivert==4.0.1
+requests
+# only used while building (reads the layer weights out of mlp.onnx), not shipped:
+onnx==1.23.2
+pandas==3.0.3
+# cicflowmeter==0.5.0 is installed separately with --no-deps, because it would pull in scipy (see scipy_shim.py)
