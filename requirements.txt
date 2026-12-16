@@ -1,0 +1,15 @@
+numpy
+pandas
+scikit-learn
+scipy
+joblib
+matplotlib
+torch
+lightgbm      # optional (tree baseline; falls back to HistGradientBoosting)
+onnx          # optional (ONNX export)
+onnxruntime   # optional (ONNX export check)
+fastapi       # backend API
+uvicorn       # backend server
+scapy         # packet capture (needs Npcap on Windows)
+cicflowmeter  # flow features for the MLP
+pydivert      # inline blocking (Windows only, needs administrator)

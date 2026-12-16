@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Raw dataset and course material (large, not ours to redistribute)
+input/
+documentation etc/
+dataset.zip
+
+# Preprocessing output (multi-GB, regenerate with preprocess_nids.py)
+output/
+*.npy
+*.csv.gz
+
+# Archives (packaged copies of backend/, nips/, serve/)
+*.zip
+
+# Generated offline visualisation (about 1.4 MB, regenerate with viz/neuron_viz.py)
+neuron_viz.html
+
+# Desktop installer build (regenerate with packaging/build.ps1)
+packaging/build/
+packaging/dist/
+/NetSafe.exe
+/_internal/
+
+# crazy
+PyCharmMiscProject/
+git_rebuild/
