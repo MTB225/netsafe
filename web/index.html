@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NETSAFE web demo</title>
+<meta name="claude:search" content="NETSAFE is a network intrusion detection demo. It replays recorded network traffic, or reads a CSV or pcap file, and a neural network trained on CICIDS2017 marks each flow as normal or as one of 14 attacks. Dark neon HUD that copies the NETSAFE desktop app: packets relay, threats, reticle, visualisation and statistics windows. Also called NIDS or IDS dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A neural network intrusion detector running in your browser.">
+<link rel="icon" href="netsafe_icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- same 984 x 480 design canvas as frontend/netsafe/main_window.py -->
+<main id="stage">
+    <div id="left" class="part">
+        <svg class="art" viewBox="0 0 984 480" aria-hidden="true">
+            <path class="panelLeft" d="M10 57H310L330 75H420V412L402 440H226L218 430H20V172L10 160Z"/>
+            <path class="tab" d="M10 57H310L330 75H10Z"/>
+            <path class="frame glow" d="M10 57H310L330 75H420V412L402 440H226L218 430H20V172L10 160Z"/>
+            <path class="frame" d="M10 57H310L330 75H420V412L402 440H226L218 430H20V172L10 160Z"/>
+        </svg>
+        <h2 id="packetTitle">Packets Relay</h2>
+        <div id="packets" class="rows" role="group"
+            aria-labelledby="packetTitle"></div>
+    </div>
+
+    <div id="right" class="part">
+        <svg class="art" viewBox="0 0 984 480" aria-hidden="true">
+            <g class="rings">
+                <circle cx="745" cy="272" r="205" stroke-width="7" opacity=".353"/>
+                <circle cx="745" cy="272" r="178" stroke-width="2" opacity=".22"/>
+                <circle cx="745" cy="-272" r="160" stroke-width="10" opacity=".298"
+                    stroke-dasharray="34 12" transform="scale(1 -1)"/>
+                <circle cx="745" cy="272" r="130" stroke-width="2" opacity=".196"/>
+                <circle cx="745" cy="272" r="100" stroke-width="6" opacity=".157"/>
+            </g>
+            <path class="panelRight" d="M460 67H640L650 77H950V267H472L460 255Z"/>
+            <path class="tab" d="M460 67H640L652 92H460Z"/>
+            <path class="frame glow" d="M460 67H640L650 77H950V267H472L460 255Z"/>
+            <path class="frame" d="M460 67H640L650 77H950V267H472L460 255Z"/>
+            <path class="barFill" d="M612 320H925L940 334V378H612Z"/>
+            <path class="barGlow" d="M925 320L940 334V378"/>
+            <path class="barEdge" d="M925 320L940 334V378"/>
+            <g transform="translate(536 357)">
+                <path id="ticks" class="turnOuter"/>
+                <circle r="56" fill="#05192f" stroke="#0d6fb8" stroke-width="8"/>
+                <circle r="51.5" fill="none" stroke="#13b5ff" stroke-width="2"/>
+                <circle r="60" fill="none" stroke="#13b5ff" stroke-opacity=".353"/>
+                <circle r="44" fill="#050e1a" stroke="#0a4a80" stroke-width="3"/>
+                <circle r="40" fill="none" stroke="#12b6ff" stroke-opacity=".55"/>
+                <path stroke="#12b6ff" stroke-width="2" stroke-linecap="square"
+                    d="M-36 0H-8M8 0H36M0 -36V-8M0 8V36"/>
+                <circle r="3" fill="#12b6ff"/>
+                <g class="turnInner" fill="none" stroke-linecap="round">
+                    <path stroke="#19c6ff" stroke-width="3.5"
+                        d="M15.5 -26.85A31 31 0 0 1 15.5 26.85M-15.5 26.85A31 31 0 0 1 -15.5 -26.85"/>
+                    <path stroke="#4fe0ff" stroke-width="2"
+                        d="M23.49 8.55A25 25 0 0 1 8.55 23.49M-23.49 -8.55A25 25 0 0 1 -8.55 -23.49"/>
+                </g>
+            </g>
+        </svg>
+        <h2 id="threatTitle">Threats</h2>
+        <div id="threats" class="rows" role="group"
+            aria-labelledby="threatTitle"></div>
+        <button id="quarantine" class="dark" disabled>Quarantine</button>
+        <button id="allow" class="dark" disabled>Allow</button>
+        <button id="remove" class="dark" disabled>Remove</button>
+
+        <button id="replay" class="picker" disabled aria-haspopup="menu">
+            <span>REPLAY</span><b id="replayName">loading...</b></button>
+        <button id="start" class="teal" disabled><svg viewBox="0 0 26 26"
+            aria-hidden="true"><path d="M3 2L24 13L3 24Z"/></svg>Start</button>
+        <button id="pause" class="teal" disabled><svg viewBox="0 0 26 26"
+            aria-hidden="true"><path d="M4 2h7v22h-7zM15 2h7v22h-7z"/></svg>Pause</button>
+        <button id="stop" class="teal" disabled><svg viewBox="0 0 26 26"
+            aria-hidden="true"><path d="M2 2h22v22h-22z"/></svg>Stop</button>
+        <button id="choose" class="picker" disabled>
+            <span>FILE</span><b id="fileName">Choose your own file</b></button>
+        <input id="file" type="file" accept=".csv,.pcap,.pcapng,.cap" hidden>
+        <button id="openVisual" class="dark" disabled>Visualisation</button>
+        <button id="openStats" class="dark">Statistics</button>
+        <div id="menu" role="menu" hidden></div>
+    </div>
+
+    <h1>NETSAFE</h1>
+    <button id="gear" aria-label="Settings" title="Settings" disabled>
+        <svg viewBox="-30 -30 60 60" aria-hidden="true"><path id="gearPath"
+            fill-rule="evenodd"/></svg></button>
+    <p id="notice" role="status"></p>
+</main>
+<button id="help" class="dark" aria-label="About this demo"
+    title="About this demo">?</button>
+
+<div id="helpText" hidden>
+    <h3>How it works</h3>
+    <p>A flow is one conversation between two computers. Each flow is
+    described by 61 numbers, such as its length, packet sizes and timing.
+    The network has three hidden layers (256, 128 and 64 neurons) and
+    answers with one of 15 classes: normal, or one of 14 attacks.</p>
+    <p>The weights and the preprocessing are the ones the NETSAFE desktop
+    app uses. A file you open here stays on your computer.</p>
+    <h3>How good it is</h3>
+    <p>In 5-fold cross-validation the network caught 99.5% of attack flows
+    and raised a false alarm on 0.11% of normal ones. Macro-F1 was 0.854
+    without the three rarest classes and 0.776 with them.</p>
+    <p>It is weak on cross-site scripting and SQL injection, and it misses
+    more than half of the botnet flows. Flows from one attack look alike, so
+    these scores are likely to be higher than on a new network.</p>
+    <h3>What the demo leaves out</h3>
+    <p>A web page cannot listen to a network card. Live capture and blocking
+    work only in the desktop app. For packet captures this page also runs
+    the app's rules for floods, scans and known attack text, and it treats
+    every sender as a possible attacker.</p>
+    <p>The replayed flows were kept out of training. They come from
+    <a href="https://www.unb.ca/cic/datasets/ids-2017.html">CICIDS2017</a>
+    by the Canadian Institute for Cybersecurity (Sharafaldin, Lashkari and
+    Ghorbani, 2018). The dataset has no addresses, so those rows show a flow
+    number and a port. The packet capture is made up for this demo.</p>
+</div>
+
+<script src="model.js"></script>
+<script src="flows.js"></script>
+<script src="widgets.js"></script>
+<script src="dialogs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

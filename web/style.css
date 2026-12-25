@@ -1,0 +1,684 @@
+@font-face {
+    font-family: Orbitron;
+    src: url(fonts/Orbitron_400Regular.ttf);
+}
+
+@font-face {
+    font-family: "Share Tech Mono";
+    src: url(fonts/ShareTechMono_400Regular.ttf);
+}
+
+/* colours of the desktop app (frontend/netsafe/theme.py) */
+:root {
+    color-scheme: dark;
+    --cyan: #19d3e6;
+    --text: #f1f6f8;
+    --dim: #8fa7b3;
+    --danger: #ff4d5a;
+    --ok: #5be37a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: linear-gradient(#000, #040b17 50%, #0b1d38);
+    color: var(--text);
+    font-family: "Share Tech Mono", Consolas, Menlo, monospace;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+    font-weight: 400;
+}
+
+button, input {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+:focus-visible {
+    outline: 1.5px solid #fff;
+    outline-offset: 1px;
+}
+
+/* main window, positions are the design units of main_window.py */
+#stage {
+    position: absolute;
+    width: 984px;
+    height: 480px;
+    transform-origin: 0 0;
+}
+
+#stage button, #stage h1, #stage h2, .rows, #notice, .art, .part {
+    position: absolute;
+}
+
+.part {
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+}
+
+.art {
+    left: 0;
+    top: 0;
+    width: 984px;
+    height: 480px;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.rings {
+    fill: none;
+    stroke: #1b4f8f;
+    stroke-linecap: square;
+}
+
+.panelLeft {
+    fill: rgba(5, 9, 17, 0.941);
+}
+
+.panelRight {
+    fill: rgba(4, 8, 16, 0.502);
+}
+
+.tab {
+    fill: rgba(0, 0, 0, 0.922);
+}
+
+.frame {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+}
+
+.glow {
+    stroke-width: 5;
+    opacity: 0.251;
+}
+
+.barFill {
+    fill: #03060c;
+}
+
+.barGlow, .barEdge {
+    fill: none;
+    stroke: var(--cyan);
+    stroke-linecap: square;
+}
+
+.barGlow {
+    stroke-width: 4;
+    opacity: 0.302;
+}
+
+.barEdge {
+    stroke-width: 1.2;
+}
+
+#ticks {
+    stroke: rgba(30, 160, 224, 0.843);
+    stroke-width: 1.2;
+    stroke-linecap: square;
+}
+
+.turnOuter {
+    animation: turn 24s linear infinite paused;
+}
+
+.turnInner {
+    animation: turn 9s linear infinite reverse paused;
+}
+
+.running .turnOuter, .running .turnInner {
+    animation-play-state: running;
+}
+
+@keyframes turn {
+    to { transform: rotate(360deg); }
+}
+
+#stage h1 {
+    left: 332px;
+    top: 14px;
+    width: 280px;
+    font: 31px/52px Orbitron, sans-serif;
+    letter-spacing: 9px;
+    text-align: center;
+    white-space: nowrap;
+    color: #fff;
+    text-shadow: 1px 0 rgba(120, 200, 255, 0.2),
+        -1px 0 rgba(120, 200, 255, 0.2), 0 1px rgba(120, 200, 255, 0.2),
+        0 -1px rgba(120, 200, 255, 0.2);
+}
+
+#packetTitle {
+    left: 40px;
+    top: 57px;
+    font-size: 16px;
+    line-height: 18px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+#threatTitle {
+    left: 487px;
+    top: 71px;
+    font-size: 18px;
+    line-height: 20px;
+    letter-spacing: 1.5px;
+}
+
+#packets { left: 50px; top: 93px; width: 341px; height: 329px; }
+#threats { left: 481px; top: 98px; width: 451px; height: 126px; }
+#quarantine { left: 514px; top: 229px; width: 131px; height: 27px; }
+#allow { left: 654px; top: 229px; width: 132px; height: 27px; }
+#remove { left: 797px; top: 229px; width: 132px; height: 27px; }
+#replay { left: 612px; top: 294px; width: 328px; height: 22px; }
+#start { left: 632px; top: 329px; width: 96px; height: 40px; }
+#pause { left: 732px; top: 329px; width: 89px; height: 40px; }
+#stop { left: 825px; top: 329px; width: 99px; height: 40px; }
+#choose { left: 612px; top: 382px; width: 328px; height: 22px; }
+#openVisual { left: 627px; top: 409px; width: 145px; height: 28px; }
+#openStats { left: 797px; top: 409px; width: 132px; height: 28px; }
+#gear { left: 895px; top: 14px; width: 50px; height: 50px; }
+
+#gear path {
+    fill: #f2f2f2;
+}
+
+#gear:disabled {
+    opacity: 0.38;
+}
+
+#notice {
+    left: 24px;
+    top: 446px;
+    width: 590px;
+    font-size: 11px;
+    line-height: 22px;
+    letter-spacing: 0.5px;
+    color: var(--ok);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+#notice.failed {
+    color: var(--danger);
+}
+
+#help {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: 26px;
+    height: 26px;
+    font-size: 15px;
+    letter-spacing: 0;
+    transform-origin: 100% 100%;
+}
+
+/* buttons of widgets.py */
+.dark {
+    font-size: 12px;
+    letter-spacing: 2.2px;
+    color: #d8e4e8;
+    background: linear-gradient(#3d3d3d, #222);
+    border: 1px solid #4a4a4a;
+    border-radius: 2px;
+}
+
+.teal {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding-left: 5.5px;
+    font-size: 12px;
+    letter-spacing: 1.8px;
+    color: #c5f6f6;
+    background: #0a9a9d;
+    border: 1.5px solid #35d9d9;
+}
+
+.teal svg {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    fill: #fff;
+}
+
+.dark:disabled, .teal:disabled {
+    opacity: 0.38;
+}
+
+.dark:enabled:hover, .teal:enabled:hover {
+    filter: brightness(1.2);
+}
+
+.dark:enabled:active, .teal:enabled:active {
+    opacity: 0.75;
+}
+
+.picker {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    padding: 0 7px;
+    background: #03060c;
+    border: 1px solid rgba(25, 211, 230, 0.431);
+}
+
+.picker:disabled {
+    opacity: 0.45;
+}
+
+.picker:enabled:hover {
+    background: #071425;
+    border-color: rgba(25, 211, 230, 0.784);
+}
+
+.picker span {
+    flex: 0 0 62px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--dim);
+}
+
+.picker b {
+    flex: 1;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.picker b.unused {
+    color: var(--dim);
+}
+
+.picker::after {
+    content: "";
+    margin-left: 8px;
+    border: 4px solid transparent;
+    border-top: 5px solid var(--cyan);
+    border-bottom: 0;
+}
+
+#menu {
+    position: absolute;
+    z-index: 2;
+    left: 612px;
+    top: 318px;
+    width: 328px;
+    padding: 4px;
+    background: #03060c;
+    border: 1px solid var(--cyan);
+}
+
+#stage #menu button {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 5px 8px 5px 24px;
+    font-size: 13px;
+    text-align: left;
+}
+
+#menu button:hover, #menu button:focus-visible {
+    background: #0a4a80;
+    outline: 0;
+}
+
+#menu [aria-checked=true]::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 8px;
+    width: 4px;
+    height: 7px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+/* scrolling lists */
+.rows {
+    overflow: hidden auto;
+    scrollbar-width: none;
+}
+
+.rows::-webkit-scrollbar {
+    display: none;
+}
+
+.rows .track {
+    position: relative;
+}
+
+.rows .empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    white-space: pre-line;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--dim);
+}
+
+.rows .thumb {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    width: 2.5px;
+    background: rgba(25, 211, 230, 0.431);
+}
+
+.rows button, #stage .rows button {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 21px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 8px;
+    font-size: 10px;
+    text-align: left;
+    color: rgba(255, 255, 255, 0.882);
+}
+
+.rows button:hover {
+    filter: brightness(1.2);
+}
+
+.rows button span {
+    flex: none;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.rows .number {
+    text-align: right;
+}
+
+.rows button.chosen {
+    outline: 1.5px solid var(--cyan);
+    outline-offset: -1.5px;
+}
+
+.normal { background: #4d5055; }
+.info { background: #3b4c10; }
+.threat, .new { background: #4f171b; }
+.quarantined { background: #4a2f12; }
+.allowed { background: #27343a; }
+
+/* dialogs */
+dialog {
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    border: 0;
+    background: none;
+    color: inherit;
+    overflow: auto;
+}
+
+dialog::backdrop {
+    background: none;
+}
+
+.window {
+    position: absolute;
+    transform-origin: 0 0;
+}
+
+.window > *, .content > * {
+    position: absolute;
+    white-space: nowrap;
+}
+
+.window > .art {
+    width: 100%;
+    height: 100%;
+}
+
+.window > .bar {
+    left: 0;
+    top: 0;
+    right: 50px;
+    height: 46px;
+    padding: 8px 20px;
+    font-size: 17px;
+    line-height: 34px;
+    letter-spacing: 3px;
+    cursor: default;
+    touch-action: none;
+}
+
+.window > .close {
+    right: 18px;
+    top: 10px;
+    width: 28px;
+    height: 28px;
+}
+
+.close svg {
+    display: block;
+    stroke: var(--text);
+    stroke-width: 2;
+    stroke-linecap: square;
+}
+
+.caption {
+    font-size: 12px;
+    letter-spacing: 2px;
+    line-height: 18px;
+    color: var(--dim);
+}
+
+.small {
+    font-size: 10px;
+    line-height: 16px;
+    color: var(--dim);
+}
+
+.tile {
+    border: 1px solid rgba(25, 211, 230, 0.302);
+    background: rgba(25, 211, 230, 0.071);
+}
+
+.tile span, .tile b {
+    position: absolute;
+    left: 12px;
+}
+
+.tile span {
+    top: 8px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    line-height: 13px;
+    color: var(--dim);
+}
+
+.tile b {
+    top: 26px;
+    line-height: 30px;
+    font-weight: 400;
+    color: var(--cyan);
+}
+
+.meter {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.071);
+}
+
+.meter i {
+    display: block;
+    height: 100%;
+    background: var(--danger);
+}
+
+.stepper {
+    height: 46px;
+}
+
+.stepper.off {
+    opacity: 0.5;
+}
+
+.stepper span, .stepper b, .stepper button {
+    position: absolute;
+    font-weight: 400;
+}
+
+.stepper span {
+    top: 4px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    line-height: 13px;
+    color: var(--dim);
+}
+
+.stepper b {
+    top: 20px;
+    right: 70px;
+    left: 0;
+    font-size: 17px;
+    line-height: 20px;
+    color: var(--cyan);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.stepper button {
+    top: 9px;
+    width: 30px;
+    height: 28px;
+    font-size: 16px;
+    letter-spacing: 0;
+}
+
+.entry {
+    height: 28px;
+    padding: 0 8px;
+    font-size: 12px;
+    background: rgba(25, 211, 230, 0.071);
+    border: 1px solid rgba(25, 211, 230, 0.431);
+}
+
+.entry::placeholder {
+    color: var(--dim);
+}
+
+.detail {
+    left: 20px;
+    right: 20px;
+    height: 28px;
+    line-height: 28px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.059);
+    font-size: 13px;
+}
+
+.detail span {
+    display: inline-block;
+    width: 150px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--dim);
+}
+
+.window > .about {
+    inset: 47px 2px 22px 20px;
+    padding: 12px 20px 0 0;
+    overflow-y: auto;
+    white-space: normal;
+    font-size: 14px;
+    line-height: 1.5;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(25, 211, 230, 0.6) transparent;
+}
+
+.about h3 {
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: var(--cyan);
+}
+
+.about h3:not(:first-child) {
+    margin-top: 18px;
+}
+
+.about p {
+    margin-top: 8px;
+}
+
+.about a {
+    color: var(--cyan);
+}
+
+.tip {
+    z-index: 2;
+    padding: 4px 8px;
+    font-size: 11px;
+    white-space: pre;
+    pointer-events: none;
+    background: #03060c;
+    border: 1px solid var(--cyan);
+}
+
+/* phones held upright: the right half goes under the left one */
+@media (max-aspect-ratio: 1/1) {
+    #stage {
+        width: 510px;
+        height: 900px;
+    }
+
+    #left { left: 40px; top: 10px; }
+    #right { left: -450px; top: 403px; }
+    #stage h1 { left: 100px; }
+    #gear { left: 440px; }
+    #notice { left: 14px; top: 852px; width: 450px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .turnOuter, .turnInner {
+        animation: none;
+    }
+}
